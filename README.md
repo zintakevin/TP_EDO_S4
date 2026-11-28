@@ -29,6 +29,6 @@ L'étude comprend la validation des solveurs sur un problème de référence ($y
 
 ## 4. Contributions du groupe
 
-* **ZONOU Zinta-Kévin* (@zintakevin) : Implémentation des schémas Heun/RK4, tests de contrôle et analyse de convergence.
-* **KONTILIGSONKO Abdoulaye* (@abdoulayekontiligsonko-collab) : Étude de stabilité, génération des graphiques et application thermique.
-* **TIONOU Bibata* (@Biba64-web) : Analyse de sensibilité, vérification indépendante et rédaction du rapport PDF.
+* **ZONOU Zinta-Kévin** ('@zintakevin') : Implémentation des schémas Heun/RK4, tests de contrôle et analyse de convergence.
+* **KONTILIGSONKO Abdoulaye** ('@abdoulayekontiligsonko-collab') : Étude de stabilité, génération des graphiques et application thermique.
+* **TIONOU Bibata** ('@Biba64-web') : Analyse de sensibilité, vérification indépendante et rédaction du rapport PDF.
