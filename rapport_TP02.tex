@@ -15,6 +15,11 @@
 \usepackage{xcolor}
 \usepackage{titlesec}
 \usepackage{enumitem}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{ \textbf{2IE :} Institut International d'Ingénierie de l'Eau et de l'Environnement}
+ \fancyfoot[R]{\thepage}
 
 % --- MISE EN PAGE COMPACTE (3 PAGES MAX) ---
 \geometry{top=1.5cm, bottom=1.5cm, left=1.5cm, right=1.5cm}
@@ -31,8 +36,8 @@
 % --- EN-TETE COMPACT (SANS PAGE DE GARDE) ---
 \begin{center}
     {\Large \textbf{TP 02 -- Méthodes Numériques 2} \\ \textbf{E}quation \textbf{D}ifferentielles \textbf{O}rdinaire : Choisir un pas, défendre une simulation} \\
-    \textbf{Institut 2iE} -- Bachelor en Ingénierie (S4 -- 2026--2027)\\ \quad | \quad \textbf{Enseignant :} Dr Babacar LEYE \\
-    \textbf{Groupe :} ZONOU Zinta-Kévin, KONTLIGSONKO Abdoulaye, TIONOU Bibata \\
+    \textbf{Institut 2iE} -- Bachelor en Ingénierie (S4 -- 2026--2027)  \quad | \quad \textbf{Enseignant :} Dr Babacar LEYE \\
+    \textbf{Groupe :} ZONOU Zinta-Kévin, KONTILIGSONKO Abdoulaye, TIONOU Bibata \\
    
 \end{center}
 \vspace{-4pt}
@@ -43,14 +48,14 @@ La simulation numérique est un outil indispensable pour anticiper le comporteme
 
 % --- SECTION 1 : CONTROLES ---
 \section{Formulation et tests de contrôle (Q1--Q2)}
-\textbf{Vérification d'un premier pas (Q1) :} \\Pour $y' = -2y$, $y_0 = 1$ et $h = 0,1$, la solution exacte est $y(0,1) = e^{-0,2} \approx 0,81873075$.
+\textbf{(Q1) Vérification d'un premier pas :} \\Pour $y' = -2y$, $y_0 = 1$ et $h = 0,1$, la solution exacte est $y(0,1) = e^{-0,2} \approx 0,81873075$.
 \begin{itemize}
     \item \textbf{Euler :} $k_1 = -2 \implies y_1 = 1 + 0,1(-2) = \mathbf{0,8}$ (erreur : $1,87\times 10^{-2}$, coût : $1$ évaluation).
     \item \textbf{Heun :} $k_1 = -2$, $\tilde{y} = 0,8$, $k_2 = -1,6 \implies y_1 = 1 + 0,05(-2 - 1,6) = \mathbf{0,82}$ (erreur : $1,27\times 10^{-3}$, coût : $2$ évaluations).
     \item \textbf{RK4 :} $k_1 = -2$, $k_2 = -1,8$, $k_3 = -1,82$, $k_4 = -1,636 \implies y_1 = 1 + \frac{0,1}{6}(-2 - 3,6 - 3,64 - 1,636) = \mathbf{0,81873333...}$ (erreur : $2,58\times 10^{-6}$, coût : $4$ évaluations).
 \end{itemize}
 
-\textbf{Tests minimaux (Q2) :}\\ Sur $y' = 1, y(0) = 2$ ($t \in [0, 1], N=10$), les trois schémas restituent $y(t) = 2+t$ à l'arrondi machine près ($<10^{-15}$), avec un maillage de $N+1=11$ points ($t_0=0, t_N=1$) et des coûts exacts de $10, 20$ et $40$ évaluations. Le test $y' = t, y(0) = 0$ sur $h=0,2$ donne bien $0$ pour Euler et la valeur exacte $0,02$ pour Heun et RK4, confirmant l'exactitude des temps intermédiaires.
+\textbf{(Q2) Tests minimaux  :}\\ Sur $y' = 1, y(0) = 2$ ($t \in [0, 1], N=10$), les trois schémas restituent $y(t) = 2+t$ à l'arrondi machine près ($<10^{-15}$), avec un maillage de $N+1=11$ points ($t_0=0, t_N=1$) et des coûts exacts de $10, 20$ et $40$ évaluations. Le test $y' = t, y(0) = 0$ sur $h=0,2$ donne bien $0$ pour Euler et la valeur exacte $0,02$ pour Heun et RK4, confirmant l'exactitude des temps intermédiaires.
 
 % --- SECTION 2 : CONVERGENCE ET COUT ---
 \section{Convergence et comparaison à coût égal (Q3--Q5)}
@@ -77,8 +82,8 @@ $N$ & $h$ & $E_N$ & $p_{N \to 2N}$ & Diag. & $E_N$ & $p_{N \to 2N}$ & Diag. & $E
 \caption{Erreurs maximales $E_N$ et ordres observés $p_{N \to 2N}$ pour $y' = -15y$ sur $[0, 1]$.}
 \end{table}
 
-\textbf{Analyse des ordres (Q3--Q4) :} \\Pour $N=5$ ($h=0,2$), les trois schémas sont instables ($E_5 > 1$) : les ordres calculés ($5,18$ à $7,32$) reflètent le passage d'un régime divergent à un régime borné et sont donc \textbf{non interprétables}. En régime asymptotique ($N \ge 20$), les pentes sur la figure log-log (Fig. 1) tendent bien vers les ordres théoriques : $\mathbf{1}$ pour Euler ($1,07$), $\mathbf{2}$ pour Heun ($2,10$) et $\mathbf{4}$ pour RK4 ($4,10$). \\[4pt]
-\textbf{Comparaison équitable à $N_f = 400$ évaluations (Q5) :}
+\textbf{(Q3--Q4) Analyse des ordres  :} \\Pour $N=5$ ($h=0,2$), les trois schémas sont instables ($E_5 > 1$) : les ordres calculés ($5,18$ à $7,32$) reflètent le passage d'un régime divergent à un régime borné et sont donc \textbf{non interprétables}. En régime asymptotique ($N \ge 20$), les pentes sur la figure log-log (Fig. 1) tendent bien vers les ordres théoriques : $\mathbf{1}$ pour Euler ($1,07$), $\mathbf{2}$ pour Heun ($2,10$) et $\mathbf{4}$ pour RK4 ($4,10$). \\[4pt]
+\textbf{(Q5) Comparaison équitable à $N_f = 400$ évaluations :}
 \begin{itemize}
     \item \textbf{Euler ($N=400, h=0,0025$) :} $E_{400} = \mathbf{1,48\times 10^{-2}}$
     \item \textbf{Heun ($N=200, h=0,0050$) :} $E_{200} = \mathbf{7,94\times 10^{-4}}$
@@ -88,10 +93,11 @@ $N$ & $h$ & $E_N$ & $p_{N \to 2N}$ & Diag. & $E_N$ & $p_{N \to 2N}$ & Diag. & $E
 \hfill
 \begin{figure}[h!]
     \centering
-    % REMPLACER PAR VOTRE IMAGE EXPORTEE DEPUIS SCILAB :
-    \includegraphics[width=1\textwidth]{fig_convergence.png}
-    \vspace{-6pt}
-    \small \textbf{Figure 1 :} Évolution de $E_N$ en fonction de $h$ (échelle log-log) et pentes asymptotiques.
+    % ---IMAGE EXPORTEE DEPUIS SCILAB :
+    \includegraphics[height=7cm, keepaspectratio]{fig_convergence.png}
+    \vspace{-7pt}
+    \caption {Évolution de $E_N$ en fonction de $h$ (échelle log-log) et pentes asymptotiques.}
+
 \end{figure}
 
 % --- SECTION 3 : STABILITE ---
@@ -117,8 +123,8 @@ $0,1$ & $-1,5$ & $-0,50$ & $0,50$ & Stable (amorti oscillant) & $+0,625$ & $0,62
 \caption{Prédiction de stabilité linéaire avant simulation sur $y' = -15y$ (Q6).}
 \end{table}
 
-\textbf{Confrontation aux trajectoires (Q6) :} \\Les simulations (Fig. 2) confirment les prédictions : pour $h=0,2$, le polynôme de troncature $R(z)$ sort du disque unité ($|R|>1$), provoquant une explosion numérique alors que $e^{-15t} \to 0$. Un ordre élevé n'assure donc pas une stabilité inconditionnelle (les schémas explicites ont tous un domaine de stabilité borné). Pour $h=0,1$, les trois schémas sont stables ($|R|<1$), mais Euler présente des oscillations non physiques ($R_E < 0$) et une erreur de $0,884$ (quasi égale à l'amplitude initiale $1$), prouvant que \textbf{stabilité ne signifie pas précision}. \\[4pt]
-\textbf{Diagnostic court sur $y' = -10y, h=0,25$ (Q7) :}
+\textbf{(Q6) Confrontation aux trajectoires  :} \\Les simulations (Fig. 2) confirment les prédictions : pour $h=0,2$, le polynôme de troncature $R(z)$ sort du disque unité ($|R|>1$), provoquant une explosion numérique alors que $e^{-15t} \to 0$. Un ordre élevé n'assure donc pas une stabilité inconditionnelle (les schémas explicites ont tous un domaine de stabilité borné). Pour $h=0,1$, les trois schémas sont stables ($|R|<1$), mais Euler présente des oscillations non physiques ($R_E < 0$) et une erreur de $0,884$ (quasi égale à l'amplitude initiale $1$), prouvant que \textbf{stabilité ne signifie pas précision}. \\[4pt]
+\textbf{(Q7) Diagnostic court sur $y' = -10y, h=0,25$  :}
 \begin{itemize}
     \item $z = -10 \times 0,25 = -2,5 \implies R_E(-2,5) = -1,5$. À chaque pas, le signe alterne ($-, +, -, +$) et le module est multiplié par $1,5$ ($y_4 = (-1,5)^4 = +5,0625$ au lieu de $e^{-10} \approx 4,5\times 10^{-5}$).
     \item L'amortissement strict exige $0 < h < 2/10 = \mathbf{0,2\ \text{s}}$ (à $h=0,2$, $R_E = -1$ oscille sans amortir). En prenant $h = 0,1\ \text{s}$ ($N=10$), $R_E = 0$, la solution numérique chute à $0$ dès le premier pas (stable mais imprécis aux temps intermédiaires).
@@ -126,14 +132,14 @@ $0,1$ & $-1,5$ & $-0,50$ & $0,50$ & Stable (amorti oscillant) & $+0,625$ & $0,62
 \end{itemize}
 \begin{figure}[H]
 \centering
-\includegraphics[height=10cm, keepaspectratio]{fig_stabilite.png}
+\includegraphics[height=7cm, keepaspectratio]{fig_stabilite.png}
 \caption{Trajectoires numériques vs solution exacte pour $h=0,2$ (instable) et $h=0,1$ (stable).}
 \end{figure}
 % --- SECTION 4 : APPLICATION THERMIQUE ---
 \section{Application thermique : choix du pas et limites du modèle (Q8--Q10)}
-\textbf{Analyse dimensionnelle et paramètres (Q8) :} Dans $C_{\text{th}}\theta'(t) = P - H(\theta(t) - \theta_a)$, $[C_{\text{th}}\theta'] = (\text{J}\cdot\text{K}^{-1})(\text{K}\cdot\text{s}^{-1}) = \text{J}\cdot\text{s}^{-1} = \text{W}$, homogène à $P$ et $H\Delta\theta$ ($\text{W}\cdot\text{K}^{-1}\cdot\text{K} = \text{W}$). À l'équilibre ($\theta'=0$), $\theta_\infty = \theta_a + \frac{P}{H} = 20 + \frac{100}{10} = \mathbf{30\ ^\circ\text{C}}$, avec une constante de temps $\tau = \frac{C_{\text{th}}}{H} = \frac{1000}{10} = \mathbf{100\ \text{s}}$. La fonction $\theta_{\text{ref}}(t) = \theta_\infty + (\theta_0 - \theta_\infty)e^{-t/\tau}$ vérifie $\theta_{\text{ref}}(0) = \theta_0 = 20\ ^\circ\text{C}$ et $C_{\text{th}}\theta'_{\text{ref}} = -\frac{C_{\text{th}}}{\tau}(\theta_{\text{ref}}-\theta_\infty) = -H(\theta_{\text{ref}}-\theta_a) + P$.
+\textbf{(Q8) Analyse dimensionnelle et paramètres  :} Dans $C_{\text{th}}\theta'(t) = P - H(\theta(t) - \theta_a)$, $[C_{\text{th}}\theta'] = (\text{J}\cdot\text{K}^{-1})(\text{K}\cdot\text{s}^{-1}) = \text{J}\cdot\text{s}^{-1} = \text{W}$, homogène à $P$ et $H\Delta\theta$ ($\text{W}\cdot\text{K}^{-1}\cdot\text{K} = \text{W}$). À l'équilibre ($\theta'=0$), $\theta_\infty = \theta_a + \frac{P}{H} = 20 + \frac{100}{10} = \mathbf{30\ ^\circ\text{C}}$, avec une constante de temps $\tau = \frac{C_{\text{th}}}{H} = \frac{1000}{10} = \mathbf{100\ \text{s}}$. La fonction $\theta_{\text{ref}}(t) = \theta_\infty + (\theta_0 - \theta_\infty)e^{-t/\tau}$ vérifie $\theta_{\text{ref}}(0) = \theta_0 = 20\ ^\circ\text{C}$ et $C_{\text{th}}\theta'_{\text{ref}} = -\frac{C_{\text{th}}}{\tau}(\theta_{\text{ref}}-\theta_\infty) = -H(\theta_{\text{ref}}-\theta_a) + P$.
 
-\textbf{Sélection du couple méthode/pas (Q9) :} Sur $[0, 1000]\ \text{s}$, le paramètre de stabilité est $z = -Hh/C_{\text{th}} = -h/\tau = -h/100$.
+\textbf{ (Q9) Sélection du couple méthode/pas:} Sur $[0, 1000]\ \text{s}$, le paramètre de stabilité est $z = -Hh/C_{\text{th}} = -h/\tau = -h/100$.
 
 \begin{table}[h!]
 \centering
@@ -152,9 +158,9 @@ $N$ & $h$ (s) & $z = -h/\tau$ & \multicolumn{2}{c|}{\textbf{Euler}} & \multicolu
 \caption{Erreurs nodales maximales (en $^\circ\text{C}$) et coûts sur le modèle thermique ($[0, 1000]\ \text{s}$, seuil exigé $\le 0,1\ ^\circ\text{C}$).}
 \end{table}
 
-\textbf{Décision (Q9) :} Pour $N=4$ ($h=250\ \text{s}, z=-2,5$), Euler ($R_E = -1,5$) et Heun ($R_H = +1,625$) sont instables, tandis que RK4 ($R_{RK4} \approx +0,578$) est stable mais trop imprécis ($1,68\ ^\circ\text{C}$). Parmi les essais satisfaisant $E_{\max} \le 0,1\ ^\circ\text{C}$ au moindre coût, nous retenons \textbf{RK4 avec $N=10$ ($h=100\ \text{s}$)}, qui atteint $\mathbf{0,031\ ^\circ\text{C}}$ pour seulement $\mathbf{40}$ évaluations (contre $200$ pour Heun à $N=100$, Euler n'atteignant pas le seuil même à $N=100$). \textit{Note :} Cette erreur est garantie aux nœuds ($t_n = 100n\ \text{s}$), mais une interpolation entre nœuds espacés de $\tau = 100\ \text{s}$ nécessiterait un pas plus fin pour suivre fidèlement la montée transitoire.
+\textbf{Décision } Pour $N=4$ ($h=250\ \text{s}, z=-2,5$), Euler ($R_E = -1,5$) et Heun ($R_H = +1,625$) sont instables, tandis que RK4 ($R_{RK4} \approx +0,578$) est stable mais trop imprécis ($1,68\ ^\circ\text{C}$). Parmi les essais satisfaisant $E_{\max} \le 0,1\ ^\circ\text{C}$ au moindre coût, nous retenons \textbf{RK4 avec $N=10$ ($h=100\ \text{s}$)}, qui atteint $\mathbf{0,031\ ^\circ\text{C}}$ pour seulement $\mathbf{40}$ évaluations (contre $200$ pour Heun à $N=100$, Euler n'atteignant pas le seuil même à $N=100$).\\ \textit{\textbf{Note :}} Cette erreur est garantie aux nœuds ($t_n = 100n\ \text{s}$), mais une interpolation entre nœuds espacés de $\tau = 100\ \text{s}$ nécessiterait un pas plus fin pour suivre fidèlement la montée transitoire.
 
-\textbf{Sensibilité paramétrique et limites physiques (Q10) :} En faisant varier $H$ autour de $10\ \text{W/K}$ sur la solution exacte aux temps fixes $\{0, 100, 500, 1000\}\ \text{s}$ :
+\textbf{(Q10) Sensibilité paramétrique et limites physiques  :} En faisant varier $H$ autour de $10\ \text{W/K}$ sur la solution exacte aux temps fixes $\{0, 100, 500, 1000\}\ \text{s}$ :
 \begin{itemize}
     \item \textbf{$H = 8\ \text{W/K}$ ($\theta_\infty = 32,5\ ^\circ\text{C}$) :} écarts signés de $0,00$, $+0,55$, $+2,41$ et $\mathbf{+2,50\ ^\circ\text{C}}$ (max absolu : $\mathbf{2,50\ ^\circ\text{C}}$).
     \item \textbf{$H = 12\ \text{W/K}$ ($\theta_\infty = 28,33\ ^\circ\text{C}$) :} écarts signés de $0,00$, $-0,48$, $-1,62$ et $\mathbf{-1,67\ ^\circ\text{C}}$ (max absolu : $\mathbf{1,67\ ^\circ\text{C}}$).
@@ -164,7 +170,7 @@ Bien que ces écarts soient évalués sur 4 instants distincts des 11 nœuds de 
 % --- CONCLUSION ET CREDITS ---
 \section*{Conclusion et crédits}
 Pour simuler l'échauffement de l'équipement avec une précision nodale inférieure à $0,1\ ^\circ\text{C}$ au moindre coût, le couple \textbf{RK4 avec $h = 100\ \text{s}$ ($N=10$, $40$ évaluations, erreur de $0,031\ ^\circ\text{C}$)} est le choix optimal. Toutefois, l'analyse de sensibilité démontre que la fiabilité de la prévision repose avant tout sur la caractérisation expérimentale du coefficient d'échange $H$ plutôt que sur le raffinement excessif du pas de temps. \\
-\textbf{Contributions et sources :}\\ ZONOU Zinta-Kévin ('@zintakevin') : Implémentation des schémas Heun/RK4, tests de contrôle et analyse de convergence.\\KONTILIGSONKO Abdoulaye** ('@abdoulayekontiligsonko-collab') : Étude de stabilité, génération des graphiques et application thermique.\\TIONOU Bibata** ('@Biba64-web') : Analyse de sensibilité, vérification indépendante et rédaction du rapport PDF. \\Assistance ponctuelle d'une IA pour la structuration LaTeX et la vérification des scripts Scilab.\\
- \small \textbf{Dépôt GitHub :} \url{https://github.com/votre-compte/TP2_EDO_S4_GXX}\\ \quad | \quad \textbf{Commit final :} \texttt{a1b2c3d} (\url{https://github.com/.../commit/a1b2c3d})
+\textbf{Contributions et sources :}\\ \textbf{ZONOU Zinta-Kévin ('@zintakevin')}: Implémentation des schémas Heun/RK4, tests de contrôle et analyse de convergence.\\ \textbf{KONTILIGSONKO Abdoulaye ('@abdoulayekontiligsonko-collab')} : Étude de stabilité, génération des graphiques et application thermique.\\ \textbf{TIONOU Bibata ('@Biba64-web') }: Analyse de sensibilité, vérification indépendante et rédaction du rapport PDF. \\Assistance ponctuelle d'une IA pour la structuration LaTeX et la vérification des scripts Scilab.\\
+ \small \textbf{Dépôt GitHub :} \url{https://github.com/zintakevin/TP_EDO_S4.git}\\ \quad \textbf{Commit final :} \texttt{a1b2c3d} (\url{https://github.com/.../commit/a1b2c3d})
 
 \end{document}
