@@ -1,4 +1,3 @@
-// Executer depuis le dossier contenant les deux fichiers Scilab.
 clear; clc; close();
 chdir(get_absolute_file_path("TP_02_Application_Etudiant.sce"));
 exec("TP_02_Outils_EDO.sci", -1);
