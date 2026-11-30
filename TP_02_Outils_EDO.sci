@@ -1,4 +1,4 @@
-// TP2 - EDO scalaires : Euler fourni, Heun et RK4 completes.
+// TP02 - EDO scalaires : Euler fourni, Heun et RK4 completes.
 function [t,y,nfev] = integrer_edo(f,a,b,y0,N,methode)
     if size(N,"*")<>1 then error("N doit etre scalaire"); end
     if isnan(N) | isinf(N) then error("N doit etre fini"); end
